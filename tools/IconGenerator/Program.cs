@@ -28,10 +28,11 @@ string outputDirectory = "src/FiltR/Tray/Icons";
 
 if (args.Length != 1)
 {
-    Console.WriteLine("No output directory specified, using default: " + outputDirectory);
+    Console.WriteLine("Output directory specification is weird (too many or no args), using default: " + outputDirectory);
     Console.WriteLine("---");
     Console.WriteLine("Usage: dotnet run --project tools/IconGenerator -- <output directory>");
-} else {
+} 
+else {
     outputDirectory = args[0];
     Console.WriteLine("Output directory: " + outputDirectory);
 }

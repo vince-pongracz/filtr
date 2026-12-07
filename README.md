@@ -1,3 +1,7 @@
+[![Build and Test](https://github.com/vince-pongracz/filtr/actions/workflows/build.yml/badge.svg)](https://github.com/vince-pongracz/filtr/actions/workflows/build.yml)
+
+
+
 # FiltR
 
 A night screen mode for Windows: a hotkey switches the whole screen to greyscale and back.

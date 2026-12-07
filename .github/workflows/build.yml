@@ -44,22 +44,20 @@ jobs:
         run: dotnet build --no-restore -c Release
       # Run tests
       - name: Unit tests
-        # Issue: windows latest run on windows servers, so there is no GUI at all, so only unit tests make sense 
         # Locally this command can be tried on a windows machine with GUI: 
         # act -P windows-latest=-self-hosted
         # --no-build also sets --no-restore, so it does not run 2x
         run: dotnet test --no-build -c Release --filter "TestCategory=Unit"   # unit tests only; nothing visible
 
-      # NOTE VP: let's see what fails and what not.
+      # NOTE VP: let's see what fails and what not -- it does not fail, it seems like windows runners can handle GUI, so:
+      # TODO VP 2026.12.07.: Refactor pipeline, put integ and e2e tests into separate job and run them under different triggers.
       - name: Integration tests
-        # Issue: windows latest run on windows servers, so there is no GUI at all, so only unit tests make sense 
         # Locally this command can be tried on a windows machine with GUI: 
         # act -P windows-latest=-self-hosted
         # --no-build also sets --no-restore, so it does not run 2x
         run: dotnet test --no-build -c Release --filter "TestCategory=Integration"   # integration tests only; nothing visible
 
       - name: E2E tests
-        # Issue: windows latest run on windows servers, so there is no GUI at all, so only unit tests make sense 
         # Locally this command can be tried on a windows machine with GUI: 
         # act -P windows-latest=-self-hosted
         # --no-build also sets --no-restore, so it does not run 2x

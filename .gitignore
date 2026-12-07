@@ -10,3 +10,7 @@
 
 # MSTest results
 [Tt]est[Rr]esult*/
+
+# Downloaded logs
+**.log
+logs/**
