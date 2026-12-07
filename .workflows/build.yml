@@ -1,0 +1,42 @@
+
+
+name: Build and Test
+
+on:
+  push:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The GITHUB_TOKEN may only read the repository contents.
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: '11.0.x'
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: windows-latest
+
+    steps:
+      # Clones the repository
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up .NET environment
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+      - name: Display dotnet version
+        run: dotnet --version
+      - name: Install dependencies
+        run: dotnet restore
+      # Writes the deployable files to dist/svg_convert/browser.
+      - name: Build
+        run: dotnet build -o dist/
+      # Run tests
+      - name: Test
+        run: dotnet test --filter "TestCategory!=EndToEnd"   # unit, icon and integration tests; nothing visible

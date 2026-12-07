@@ -1,0 +1,12 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio cache and options
+.vs/
+
+# VS Code workspace settings
+.vscode/
+
+# MSTest results
+[Tt]est[Rr]esult*/

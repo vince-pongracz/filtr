@@ -1,0 +1,8 @@
+// Windows functions, structs and constants that CsWin32 generates C# declarations for, see docs/CsWin32.md.
+// They appear on the Windows.Win32.PInvoke class and under the Windows.Win32 namespace.
+MagInitialize
+MagUninitialize
+MagSetFullscreenColorEffect
+RegisterHotKey
+UnregisterHotKey
+WM_HOTKEY
