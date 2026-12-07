@@ -1,0 +1,51 @@
+
+
+name: Build and Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The GITHUB_TOKEN may only read the repository contents.
+permissions:
+  contents: read
+
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      # Clones the repository
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up .NET environment
+        uses: actions/setup-dotnet@v6
+        with:
+          # Get the .NET version from the global.json file of the repo.
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - name: Display dotnet version
+        run: dotnet --version
+
+      # NOTE VP: dotnet commands build and restore project implicitly if needed 
+      # --> pipeline could be shorter
+      - name: Install dependencies, restore NuGet packages
+        run: dotnet restore --locked-mode
+      - name: Build
+        run: dotnet build --no-restore -c Release
+      # Run tests
+      - name: Unit tests
+        # Issue: windows latest run on windows servers, so there is no GUI at all, so only unit tests make sense 
+        # Locally this command can be tried on a windows machine with GUI: 
+        # act -P windows-latest=-self-hosted
+        # --no-build also sets --no-restore, so it does not run 2x
+        run: dotnet test --no-build -c Release --filter "TestCategory=Unit"   # unit tests only; nothing visible

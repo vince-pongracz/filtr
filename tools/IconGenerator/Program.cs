@@ -21,9 +21,13 @@ var crescent = new CombinedGeometry(
 var outputDirectory = args[0];
 Directory.CreateDirectory(outputDirectory);
 
-// White suits the dark taskbar.
+// White icons: for a dark taskbar.
 WriteIcon("night-mode-on.ico", new GeometryDrawing(Brushes.White, null, crescent));
 WriteIcon("night-mode-off.ico", new GeometryDrawing(null, new Pen(Brushes.White, 5), crescent));
+// Dark icons: for a light taskbar.
+// TODO VP 2026.12.07.: Depending on system settings/theme, use white or dark icons...
+WriteIcon("night-mode-on-dark.ico", new GeometryDrawing(Brushes.Black, null, crescent));
+WriteIcon("night-mode-off-dark.ico", new GeometryDrawing(null, new Pen(Brushes.Black, 5), crescent));
 
 void WriteIcon(string fileName, Drawing drawing)
 {

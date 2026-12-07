@@ -3,18 +3,21 @@ using System.IO.Packaging;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using FiltR.Tests.TestSupport;
 using H.NotifyIcon;
 
 namespace FiltR.Tests.Tray;
 
 // STA test methods: WPF imaging objects require a single-threaded apartment.
 [TestClass]
+[TestCategory(TestCategories.Unit)]
 public sealed class TrayIconResourceTests
 {
     private const int BitmapInfoHeaderSize = 40;
     private static readonly int[] TraySizes = [16, 20, 24, 32, 48, 64];
 
-    // TODO VP 2026.11.17.: what is this, why is it needed, why is it here, what does it? Explain.
+    // Touching PackUriHelper runs its static constructor, which registers the pack:// scheme; 
+    // without it new Uri("pack://…") throws UriFormatException.
     [ClassInitialize]
     public static void RegisterPackUriScheme(TestContext context)
     {
@@ -25,6 +28,8 @@ public sealed class TrayIconResourceTests
     [STATestMethod]
     [DataRow("night-mode-on.ico")]
     [DataRow("night-mode-off.ico")]
+    [DataRow("night-mode-on-dark.ico")]
+    [DataRow("night-mode-off-dark.ico")]
     public void Icon_ContainsEveryTraySize(string fileName)
     {
         var decoder = new IconBitmapDecoder(OpenResource(fileName), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
@@ -36,6 +41,8 @@ public sealed class TrayIconResourceTests
     [TestMethod]
     [DataRow("night-mode-on.ico")]
     [DataRow("night-mode-off.ico")]
+    [DataRow("night-mode-on-dark.ico")]
+    [DataRow("night-mode-off-dark.ico")]
     public void Icon_StoresEveryImageAsClassicBitmap(string fileName)
     {
         using var buffer = new MemoryStream();
@@ -54,6 +61,8 @@ public sealed class TrayIconResourceTests
     [STATestMethod]
     [DataRow("night-mode-on.ico", 255)]
     [DataRow("night-mode-off.ico", 0)]
+    [DataRow("night-mode-on-dark.ico", 255)]
+    [DataRow("night-mode-off-dark.ico", 0)]
     public void Icon_FillsTheCrescentOnlyWhenOn(string fileName, int expectedAlpha)
     {
         var decoder = new IconBitmapDecoder(OpenResource(fileName), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
@@ -69,6 +78,8 @@ public sealed class TrayIconResourceTests
     [STATestMethod]
     [DataRow("night-mode-on.ico")]
     [DataRow("night-mode-off.ico")]
+    [DataRow("night-mode-on-dark.ico")]
+    [DataRow("night-mode-off-dark.ico")]
     public void Icon_CanBeConvertedByNotifyIcon(string fileName)
     {
         var image = new BitmapImage(ResourceUri(fileName));

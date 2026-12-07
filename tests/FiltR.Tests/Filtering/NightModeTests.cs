@@ -5,6 +5,7 @@ using MathNet.Numerics.LinearAlgebra;
 namespace FiltR.Tests.Filtering;
 
 [TestClass]
+[TestCategory(TestCategories.Unit)]
 public sealed class NightModeTests
 {
     [TestMethod]

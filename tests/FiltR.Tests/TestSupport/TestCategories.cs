@@ -4,6 +4,11 @@ namespace FiltR.Tests.TestSupport;
 // and attribute arguments must be compile-time constants.
 internal static class TestCategories
 {
+    /// <summary>
+    /// Unit tests: fast, isolated, no side effects, no external dependencies, no visible changes.
+    /// </summary>
+    public const string Unit = "Unit";
+    
     /// <summary>Uses real, system-wide Windows state (screen effect, global hotkeys) without visible changes.</summary>
     public const string Integration = "Integration";
 

@@ -17,7 +17,7 @@ public partial class App : Application
     // "Local\" scopes the mutex to the current Windows session, like the screen filter itself.
     private const string SingleInstanceMutexName = @"Local\FiltR_App";
 
-    // TODO VP: Fixed until the config file arrives in M2.
+    // TODO VP: Fixed hotkeys until the config file arrives in M2.
     private const ModifierKeys ToggleModifiers = ModifierKeys.Alt;
     private const Key ToggleKey = Key.F7;
 

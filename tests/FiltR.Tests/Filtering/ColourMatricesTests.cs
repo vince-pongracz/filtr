@@ -1,10 +1,12 @@
 using FiltR.Filtering;
+using FiltR.Tests.TestSupport;
 using MathNet.Numerics;
 using MathNet.Numerics.LinearAlgebra;
 
 namespace FiltR.Tests.Filtering;
 
 [TestClass]
+[TestCategory(TestCategories.Unit)]
 public sealed class ColourMatricesTests
 {
     private const float TOLERANCE = 0.0001f;
