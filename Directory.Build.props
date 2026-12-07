@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- Every project records its full package graph in packages.lock.json, -->
-    <!-- so CI can restore exactly those versions with dotnet restore --locked-mode. -->
+    <!-- so CI can restore exactly those versions with dotnet restore \-\-locked-mode. -->
     <!-- Lock the package versions, dotnet restore generates a lock file, so CICD can use cached packages -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
