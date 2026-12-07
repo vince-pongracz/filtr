@@ -49,3 +49,18 @@ jobs:
         # act -P windows-latest=-self-hosted
         # --no-build also sets --no-restore, so it does not run 2x
         run: dotnet test --no-build -c Release --filter "TestCategory=Unit"   # unit tests only; nothing visible
+
+      # NOTE VP: let's see what fails and what not.
+      - name: Integration tests
+        # Issue: windows latest run on windows servers, so there is no GUI at all, so only unit tests make sense 
+        # Locally this command can be tried on a windows machine with GUI: 
+        # act -P windows-latest=-self-hosted
+        # --no-build also sets --no-restore, so it does not run 2x
+        run: dotnet test --no-build -c Release --filter "TestCategory=Integration"   # integration tests only; nothing visible
+
+      - name: E2E tests
+        # Issue: windows latest run on windows servers, so there is no GUI at all, so only unit tests make sense 
+        # Locally this command can be tried on a windows machine with GUI: 
+        # act -P windows-latest=-self-hosted
+        # --no-build also sets --no-restore, so it does not run 2x
+        run: dotnet test --no-build -c Release --filter "TestCategory=EndToEnd"   # end-to-end tests only; nothing visible

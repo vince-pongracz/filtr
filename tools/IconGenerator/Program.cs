@@ -6,8 +6,14 @@ using System.Windows.Media.Imaging;
 // Draws FiltR's tray icons and writes them as multi-size .ico files, so Windows can pick a sharp size for every display scaling.
 // Usage: dotnet run --project tools/IconGenerator -- <output directory>
 
-// NOTE VP 2026.12.07.: Apparently it can run without a main... -- or how is it organised?
-// TODO VP 2026.12.07.: check how this runs...
+// NOTE VP 2026.12.07.: "Runs without a main": it is C# top-level statements. 
+// ---
+// Compiler wraps the file in a generated Program class with a Main method, 
+// makes args available, and turns WriteIcon and EncodeIconImage 
+// into local functions inside that Main.
+// Docs: https://learn.microsoft.com/en-gb/dotnet/csharp/fundamentals/program-structure/top-level-statements
+// Only one file per project may do this!
+
 const double DesignSize = 64;
 int[] iconSizes = [16, 20, 24, 32, 48, 64];
 
@@ -17,17 +23,30 @@ var crescent = new CombinedGeometry(
     new EllipseGeometry(new Point(30, 34), 24, 24),
     new EllipseGeometry(new Point(44, 22), 20, 20));
 
-// TODO VP 2026.12.07.: Add a check that this param is present, fall back to a default path, or print usage instructions.
-var outputDirectory = args[0];
+// TODO VP 2026.12.07.: Solve that it is considered from the repo root.
+string outputDirectory = "src/FiltR/Tray/Icons";
+
+if (args.Length != 1)
+{
+    Console.WriteLine("No output directory specified, using default: " + outputDirectory);
+    Console.WriteLine("---");
+    Console.WriteLine("Usage: dotnet run --project tools/IconGenerator -- <output directory>");
+} else {
+    outputDirectory = args[0];
+    Console.WriteLine("Output directory: " + outputDirectory);
+}
 Directory.CreateDirectory(outputDirectory);
 
 // White icons: for a dark taskbar.
 WriteIcon("night-mode-on.ico", new GeometryDrawing(Brushes.White, null, crescent));
 WriteIcon("night-mode-off.ico", new GeometryDrawing(null, new Pen(Brushes.White, 5), crescent));
 // Dark icons: for a light taskbar.
-// TODO VP 2026.12.07.: Depending on system settings/theme, use white or dark icons...
+// TODO VP 2026.12.07.: Depending on system settings/theme, use white or dark icons in the app...
+// "Misplaced TODO: "Depending on system settings/theme, use white or dark icons" sits in the generator, but the choice happens at runtime in NightModeTrayIcon. The approach is in my previous message: read SystemUsesLightTheme and react to SystemEvents.UserPreferenceChanged."
 WriteIcon("night-mode-on-dark.ico", new GeometryDrawing(Brushes.Black, null, crescent));
 WriteIcon("night-mode-off-dark.ico", new GeometryDrawing(null, new Pen(Brushes.Black, 5), crescent));
+
+
 
 void WriteIcon(string fileName, Drawing drawing)
 {
